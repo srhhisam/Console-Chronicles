@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Console Chronicles Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <div id="switch-container">
+    <aside id="left-console">
+      <div id="genre-filter">
+        <div class="genre-action-buttons">
+          <button id="selectAllGenres">Select All</button>
+          <button id="clearAllGenres">Clear All</button>
+        </div>
+        <div class="genre-buttons"></div>
+      </div>
+      <div id="summary">
+        <div class="toggle-layout">
+          <button id="ssummary">Sales Summary</button>
+        </div>
+      </div>
+    </aside>
+
+    <div id="dashboard-body">
+
+      <div id="top-bar">
+        <div id="year-slider-bar">
+          <label>Year Range:</label>
+          <input type="range" id="yearRangeMin" min="1980" max="2020">
+          <span id="yearMinLabel">1980</span>
+          <input type="range" id="yearRangeMax" min="1980" max="2020">
+          <span id="yearMaxLabel">2020</span>
+        </div>
+        <h1 id="dashboard-title">Console Chronicle</h1>
+      </div>
+
+      <main id="main-screen">
+        <div id="top-section">
+          <div id="kpi-trend">
+            <div class="kpi-trend-card" data-region="NA_Sales">
+              <div class="kpi-title">North America Sales</div>
+              <svg class="kpi-sparkline"></svg>
+            </div>
+            <div class="kpi-trend-card" data-region="EU_Sales">
+              <div class="kpi-title">Europe Sales</div>
+              <svg class="kpi-sparkline"></svg>
+            </div>
+            <div class="kpi-trend-card" data-region="Global_Sales">
+              <div class="kpi-title">Global Sales</div>
+              <svg class="kpi-sparkline"></svg>
+            </div>
+            <div class="kpi-trend-card" data-region="JP_Sales">
+              <div class="kpi-title">Japan Sales</div>
+              <svg class="kpi-sparkline"></svg>
+            </div>
+            <div class="kpi-trend-card" data-region="Other_Sales">
+              <div class="kpi-title">Other Region Sales</div>
+              <svg class="kpi-sparkline"></svg>
+            </div>
+          </div>
+        </div>
+
+        <div id="middle-section">
+          <div class="chart-container" id="genre-trend">Genre Trend Over Time</div>
+          <div class="chart-container" id="top-publishers">Top Publishers</div>
+        </div>
+
+        <div id="bottom-section">
+          <div class="chart-container" id="market-share">Market Share</div>
+          <div class="chart-container" id="platform-distribution">Platform Distribution</div>
+          <div class="chart-container" id="top-games">Top Games</div>
+        </div>
+      </main>
+
+      <div id="sales-summary-view" style="display: none;">
+        <div id="sales-kpi-container">
+          <div class="kpi-card big-mode">
+            <div class="kpi-title">North America Sales</div>
+            <div id="kpi-na">0</div>
+          </div>
+          <div class="kpi-card big-mode">
+            <div class="kpi-title">Europe Sales</div>
+            <div id="kpi-eu">0</div>
+          </div>
+          <div class="kpi-card big-mode">
+            <div class="kpi-title">Japan Sales</div>
+            <div id="kpi-jp">0</div>
+          </div>
+          <div class="kpi-card big-mode">
+            <div class="kpi-title">Other Sales</div>
+            <div id="kpi-other">0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tooltip"></div>
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!sessionStorage.getItem('visited')) {
+        alert("Welcome to the Console Chronicle Dashboard!");
+        sessionStorage.setItem('visited', 'true');
+      }
+    });
+  </script>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="charts/region.js"></script>
+  <script src="charts/genre.js"></script>
+  <script src="charts/publisher.js"></script>
+  <script src="charts/market.js"></script>
+  <script src="charts/platform.js"></script>
+  <script src="charts/game.js"></script>
+  <script src="charts/kpi.js"></script>
+  <script src="main.js"></script>
+  
+</body>
+</html>
