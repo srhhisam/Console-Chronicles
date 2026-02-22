@@ -34,11 +34,8 @@ This dashboard runs locally in your browser. You will need to launch a local ser
 
 ## Authors
 Group 50 TT3L & TC1L
-----------------------------------------------------------
-| No.| Name                                | ID Number   |
-|--------------------------------------------------------|
-| 1. | Aida Maisarah Hisam                 | 1211103282  |
-| 2. | Farah Kamila Binti Yahya            | 1211103293  |
-| 3. | Sharleen Ravi Mahendra              | 1211102087  |
-| 4. | Nor Aliah Syuhaidah Binti Sharuddin | 1211102031  |
-|--------------------------------------------------------|
+
+1. Aida Maisarah Hisam                 
+2. Farah Kamila Binti Yahya          
+3. Sharleen Ravi Mahendra              
+4. Nor Aliah Syuhaidah Binti Sharuddin
